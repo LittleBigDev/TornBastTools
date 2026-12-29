@@ -30,7 +30,7 @@ Frais : 5 % de base, +10 % en anonyme, d'où le calcul à 85 %.
 
 ### Échange, vue : minimum attendu
 
-Sous l'échange (trade.php, step=view), une ligne donne le **minimum attendu des traders Wardogs** pour mes objets (colonne de gauche) : valeur marché × taux de la catégorie. Juste au-dessus, **Taxed value** : ce que je toucherais en vendant moi-même sur l'item market (annonce la plus basse - 1 $, moins 15 % de frais). Les deux calculs de chaque objet s'affichent au survol de son nom. Dès que l'autre joueur met de l'argent, la ligne le compare au minimum : OK (cadre vert) ou trop bas au-delà de 1 % (cadre rouge).
+Sous l'échange (trade.php, step=view), une ligne donne le **minimum attendu des traders Wardogs** pour mes objets (colonne de gauche) : valeur marché × taux de la catégorie (Xanax : 98 %). Juste au-dessus, **Taxed value** : ce que je toucherais en vendant moi-même sur l'item market (annonce la plus basse - 1 $, moins 15 % de frais). Les deux calculs de chaque objet s'affichent au survol de son nom. Dès que l'autre joueur met de l'argent, la ligne le compare au minimum : OK (cadre vert) ou trop bas au-delà de 1 % (cadre rouge).
 
 ### Items : bouton « Message traders »
 
@@ -61,5 +61,5 @@ La liste `GARDER` du script est vide : chaque joueur règle ses objets sur la pa
 
 ## Règles de calcul
 
-- Trois canaux comparés en net par exemplaire : **bazaar** (son propre bazaar, sans frais, estimation pessimiste : valeur marché × (taux des traders Wardogs de la catégorie + 2 points ; voitures : 92 %), y compris pour les objets que les traders refusent (`PAS_TRADERS`)), **item market** (annonce la plus basse, à défaut la valeur marché, × 0,85 : 5 % de frais + 10 % d'anonymat), **ville** (prix de rachat de la meilleure boutique de Torn, sans frais ; aucune revente à l'étranger, rien ne voyage avec soi). À égalité : bazaar, puis item market, puis ville. Les taux des traders servent aussi au minimum attendu d'un échange.
+- Trois canaux comparés en net par exemplaire : **bazaar** (son propre bazaar, sans frais, estimation pessimiste : valeur marché × (taux des traders Wardogs de la catégorie + 2 points ; voitures : 92 %, Xanax : 100 %), y compris pour les objets que les traders refusent (`PAS_TRADERS`)), **item market** (annonce la plus basse, à défaut la valeur marché, × 0,85 : 5 % de frais + 10 % d'anonymat), **ville** (prix de rachat de la meilleure boutique de Torn, sans frais ; aucune revente à l'étranger, rien ne voyage avec soi). À égalité : bazaar, puis item market, puis ville. Les taux des traders servent aussi au minimum attendu d'un échange.
 - Données de l'API Torn, limite de 100 requêtes par minute : le script envoie ses requêtes par paquets de 8. L'inventaire est lu sur la page (temps réel), pas via l'API.
